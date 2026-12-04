@@ -40,3 +40,17 @@ header a:hover { text-decoration: underline; }
 .card { background: var(--card); border-radius: 16px; padding: 16px 16px 8px; }
 .card h2 { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--muted); }
 .card svg { display: block; width: 100%; }
+
+/* Scroll reveal: a card waits, faded and lowered, with its chart paused at the
+   first frame; entering the viewport lifts it and lets the chart play. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay);
+}
+.reveal[data-inview] { opacity: 1; transform: none; }
+.reveal:not([data-inview]) .drafter * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

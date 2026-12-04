@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { Reveal } from './Reveal';
 import { allSamples } from './samples';
 
 // A Server Component: every chart below is plain SVG in the HTML response.
+// Reveal is the only client code; it starts each chart as it scrolls into view.
 export default function Gallery() {
   return (
     <main>
@@ -14,27 +14,18 @@ export default function Gallery() {
         </p>
         <pre>npm install drafter-react</pre>
         <nav>
-          <Link href="/reel">Play the reel</Link>
           <a href="https://github.com/AndroidPoet/drafter-react">GitHub</a>
           <a href="https://www.npmjs.com/package/drafter-react">npm</a>
         </nav>
       </header>
       <div className="grid">
-        {allSamples.map((sample) => (
-          <Card key={sample.title} title={sample.title}>
+        {allSamples.map((sample, i) => (
+          <Reveal key={sample.title} className="card" delayMs={(i % 3) * 90}>
+            <h2>{sample.title}</h2>
             {sample.chart}
-          </Card>
+          </Reveal>
         ))}
       </div>
     </main>
-  );
-}
-
-function Card({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="card">
-      <h2>{title}</h2>
-      {children}
-    </section>
   );
 }
