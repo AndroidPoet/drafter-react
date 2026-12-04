@@ -1,0 +1,54 @@
+{
+  "name": "drafter-react",
+  "version": "0.1.0",
+  "description": "Drafter charts for React and Next.js — 27 SVG chart types that render in Server Components with zero client JavaScript.",
+  "license": "Apache-2.0",
+  "author": "Ranbir Singh (AndroidPoet)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndroidPoet/drafter-react.git"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "charts",
+    "svg",
+    "server-components",
+    "rsc",
+    "dataviz",
+    "drafter"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
