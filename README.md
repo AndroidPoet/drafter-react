@@ -2,6 +2,8 @@
 
 Drafter charts for React and Next.js. 27 chart types, drawn as plain SVG.
 
+**[Live gallery](https://androidpoet.github.io/drafter-react/)**
+
 Every chart is a stateless component: no hooks that need the browser, no effects, no event handlers. That means it renders inside a **React Server Component**, arrives as HTML, animates with CSS, and adds no chart JavaScript to your bundle.
 
 This is the web port of [Drafter](https://github.com/AndroidPoet/Drafter) (Compose Multiplatform), alongside [DrafterCharts](https://github.com/AndroidPoet/DrafterCharts) (SwiftUI) and [drafter](https://pub.dev/packages/drafter) (Flutter). Same palette, same Catmull-Rom curves, same reveal.

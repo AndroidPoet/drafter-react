@@ -23,7 +23,19 @@ body {
 }
 main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; }
 h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
-header p { margin: 0 0 32px; color: var(--muted); }
+header { margin-bottom: 32px; }
+header p { margin: 0 0 16px; color: var(--muted); max-width: 60ch; line-height: 1.5; }
+header pre {
+  display: inline-block;
+  margin: 0 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--card);
+  font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+header nav { display: inline-flex; gap: 16px; }
+header a { color: #4c8df6; font-size: 14px; font-weight: 600; text-decoration: none; }
+header a:hover { text-decoration: underline; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .card { background: var(--card); border-radius: 16px; padding: 16px 16px 8px; }
 .card h2 { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--muted); }

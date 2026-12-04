@@ -17,7 +17,15 @@ export default function Gallery() {
     <main>
       <header>
         <h1>drafter-react</h1>
-        <p>Rendered on the server. No chart JavaScript reaches the browser.</p>
+        <p>
+          27 chart types for React and Next.js, drawn as plain SVG. This page is one Server Component: the charts
+          arrive as HTML and animate with CSS.
+        </p>
+        <pre>npm install drafter-react</pre>
+        <nav>
+          <a href="https://github.com/AndroidPoet/drafter-react">GitHub</a>
+          <a href="https://www.npmjs.com/package/drafter-react">npm</a>
+        </nav>
       </header>
       <div className="grid">
         {[...cartesianSamples, ...radialSamples].map((sample) => (
